@@ -1,10 +1,10 @@
 interface MovieItemProps {
-    id: number; // ΝΕΟ
+    id: number;
     title: string;
     year: number;
     genre: string;
     watched: boolean;
-    onToggle: (id: number) => void; // ΝΕΟ
+    onToggle: (id: number) => void;
 }
 
 const MovieItem = ({ id, title, year, genre, watched, onToggle }: MovieItemProps) => {
@@ -16,7 +16,7 @@ const MovieItem = ({ id, title, year, genre, watched, onToggle }: MovieItemProps
                 {year} · {genre}
             </p>
 
-            {/* ΝΕΟ: κουμπί αντί για <p> */}
+
             <button
                 onClick={() => onToggle(id)}
                 className={`mt-2 px-3 py-1 rounded text-white cursor-pointer ${

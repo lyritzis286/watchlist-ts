@@ -5,3 +5,4 @@ export interface Movie {
     genre: string;
     watched: boolean;
 }
+export type Filter = "all" | "watched" | "toWatch";
