@@ -7,19 +7,21 @@ interface FilterBarProps {
 
 const FILTERS: { value: Filter; label: string }[] = [
     { value: "all", label: "All" },
-    { value: "watched", label: "Watched" },
-    { value: "toWatch", label: "Want to watch" },
+    { value: "toWatch", label: "To watch" },
+    { value: "watched", label: "Seen" },
 ];
 
 const FilterBar = ({ current, onChange }: FilterBarProps) => {
     return (
-        <div className="flex justify-center space-x-2 mt-6">
+        <div className="mt-10 flex gap-6 border-b border-zinc-800">
             {FILTERS.map((f) => (
                 <button
                     key={f.value}
                     onClick={() => onChange(f.value)}
-                    className={`px-3 py-1 rounded border cursor-pointer ${
-                        current === f.value ? "bg-blue-600 text-white" : "bg-white text-gray-700"
+                    className={`-mb-px border-b pb-3 text-sm transition-colors cursor-pointer ${
+                        current === f.value
+                            ? "border-zinc-100 text-zinc-100"
+                            : "border-transparent text-zinc-500 hover:text-zinc-300"
                     }`}
                 >
                     {f.label}
