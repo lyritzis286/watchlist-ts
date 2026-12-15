@@ -8,8 +8,12 @@ interface MovieListProps {
 }
 
 const MovieList = ({ movies, onToggle, onDelete }: MovieListProps) => {
+    if (movies.length === 0) {
+        return <p className="py-16 text-center text-sm text-zinc-600">Nothing here yet.</p>;
+    }
+
     return (
-        <div className="mt-6">
+        <ul className="divide-y divide-zinc-800/70">
             {movies.map((movie) => (
                 <MovieItem
                     key={movie.id}
@@ -22,7 +26,7 @@ const MovieList = ({ movies, onToggle, onDelete }: MovieListProps) => {
                     onDelete={onDelete}
                 />
             ))}
-        </div>
+        </ul>
     );
 };
 
