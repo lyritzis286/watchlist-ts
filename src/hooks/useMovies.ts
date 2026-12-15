@@ -35,11 +35,15 @@ export function useMovies() {
         setMovies([...movies, newMovie]);
     };
 
+    const deleteMovie = (id: number) => {
+        setMovies(movies.filter((movie) => movie.id !== id));
+    };
+
     const visibleMovies = movies.filter((movie) => {
         if (filter === "watched") return movie.watched;
         if (filter === "toWatch") return !movie.watched;
         return true;
     });
 
-    return { movies, visibleMovies, filter, setFilter, toggleWatched, addMovie };
+    return { movies, visibleMovies, filter, setFilter, toggleWatched, addMovie, deleteMovie };
 }

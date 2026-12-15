@@ -4,7 +4,7 @@ import AddMovieForm from "./components/AddMovieForm";
 import FilterBar from "./components/FilterBar";
 
 function App() {
-    const { movies, visibleMovies, filter, setFilter, toggleWatched, addMovie } = useMovies();
+    const { movies, visibleMovies, filter, setFilter, toggleWatched, addMovie, deleteMovie } = useMovies();
 
     return (
         <>
@@ -12,7 +12,7 @@ function App() {
             <p className="text-center text-gray-500 mt-2">I have {movies.length} movies</p>
             <AddMovieForm onAdd={addMovie} />
             <FilterBar current={filter} onChange={setFilter} />
-            <MovieList movies={visibleMovies} onToggle={toggleWatched} />
+            <MovieList movies={visibleMovies} onToggle={toggleWatched} onDelete={deleteMovie} />
         </>
     );
 }
