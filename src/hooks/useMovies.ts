@@ -1,10 +1,20 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import initialMovies from "../data/movies.json";
 import type { Movie, Filter } from "../types/movie";
 
+const STORAGE_KEY = "watchlist-movies";
+
 export function useMovies() {
-    const [movies, setMovies] = useState<Movie[]>(initialMovies);
+    const [movies, setMovies] = useState<Movie[]>(() => {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? JSON.parse(saved) : initialMovies;
+    });
+
     const [filter, setFilter] = useState<Filter>("all");
+
+    useEffect(() => {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(movies));
+    }, [movies]);
 
     const toggleWatched = (id: number) => {
         setMovies(
